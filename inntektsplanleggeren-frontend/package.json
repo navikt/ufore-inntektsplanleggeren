@@ -39,7 +39,7 @@
     },
     "devDependencies": {
         "@biomejs/biome": "^2.6.9",
-        "@highcharts/react": "^5.4.0",
+        "@highcharts/react": "^5.5.0",
         "@navikt/aksel-icons": "^8.23.2",
         "@navikt/ds-css": "^8.23.2",
         "@navikt/ds-react": "^8.23.2",
