@@ -109,16 +109,14 @@ class StartsideServiceTest {
     @Test
     fun `getAnnetRelevantAar skal kun sette seTallForAar til dette år når det er desember`() {
         val år = LocalDate.now().year
-        val now = nowProvider.now()
+        val månedErDesember = nowProvider.now().withMonth(Month.DECEMBER.value)
 
-        `when`(now).thenReturn(LocalDate.now().withMonth(Month.DECEMBER.value))
-
-        val annetRelevantÅrNårDesember = startsideService.getAnnetRelevantAar(now)
+        val annetRelevantÅrNårDesember = startsideService.getAnnetRelevantAar(månedErDesember)
         assertEquals(år, annetRelevantÅrNårDesember)
 
-        `when`(now).thenReturn(LocalDate.now().withMonth(Month.JUNE.value))
-
-        val annetRelevantÅrNårJuni = startsideService.getAnnetRelevantAar(now)
+        val månedErIkkeDesember = nowProvider.now().withMonth(Month.JUNE.value)
+        val annetRelevantÅrNårJuni = startsideService.getAnnetRelevantAar(månedErIkkeDesember)
+        
         assertEquals(null, annetRelevantÅrNårJuni)
     }
 
