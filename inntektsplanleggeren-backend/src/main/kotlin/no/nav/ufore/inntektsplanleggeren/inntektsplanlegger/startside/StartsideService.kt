@@ -47,7 +47,7 @@ class StartsideService(
         } else {
             StartsideData(
                 messages,
-                uforetrygdIAar = if (aktuelleAar.contains(today.year)) {
+                uforetrygdIAar = if (uforetrygd.hasLopendeUforeVedtakThisYear) {
                     finnStartsideData(
                         pid,
                         uforetrygd,
@@ -56,7 +56,7 @@ class StartsideService(
                         uforetrygd.reduksjonsprosent,
                         uforetrygd.inntektstak)
                 } else null,
-                uforetrygdNesteAar = if (aktuelleAar.contains(today.year + 1)) {
+                uforetrygdNesteAar = if (uforetrygd.hasLopendeUforeVedtakNextYear && aktuelleAar.contains(today.year + 1)) {
                     finnStartsideData(
                         pid,
                         uforetrygd,

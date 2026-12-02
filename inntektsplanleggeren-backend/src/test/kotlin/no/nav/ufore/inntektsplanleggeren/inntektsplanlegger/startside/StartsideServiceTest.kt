@@ -57,6 +57,7 @@ class StartsideServiceTest {
             reduksjonsprosent = expectedReduksjonsprosent,
             inntektstak = expectedinntektstak,
             barnetilleggFellesbarn = true,
+            hasLopendeUforeVedtakThisYear = true,
         )
 
         `when`(penClient.fetchInntektsplanleggerData(PID, LocalDate.now().plusMonths(1).withDayOfMonth(1))).thenReturn(
@@ -75,7 +76,7 @@ class StartsideServiceTest {
         )
 
         `when`(inntektsplanleggerService.getSimuleringFomDato(year)).thenReturn(LocalDate.now().plusMonths(1).withDayOfMonth(1))
-        `when`(inntektsplanleggerService.finnAarKanRegistrereFor(false, false)).thenReturn(listOf(year))
+        `when`(inntektsplanleggerService.finnAarKanRegistrereFor(true, false)).thenReturn(listOf(year))
         `when`(validator.validateUserInitialData(any(), any())).thenReturn(emptyList())
 
         val startsideData = startsideService.hentStartsideData(PID, year)
@@ -143,7 +144,7 @@ class StartsideServiceTest {
             InntektsplanleggerMessage(InntektsplanleggerMessageCode.EPS_INNTEKT_CHANGED))
 
 
-        val uforetrygd = uforetrygd()
+        val uforetrygd = uforetrygd(hasLopendeUforeVedtakThisYear = true)
         `when`(penClient.fetchInntektsplanleggerData(PID, LocalDate.now().plusMonths(1).withDayOfMonth(1))).thenReturn(
             uforetrygd
         )
