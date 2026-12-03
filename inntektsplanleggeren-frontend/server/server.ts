@@ -103,8 +103,13 @@ app.use(correlationIdMiddleware)
 app.use(loggerMiddleware(logger))
 
 app.get(`${BASE_PATH}/toggles`, (req, res) => {
+    const variant = unleash.getVariant('inntektsplanleggeren.nedetid')
+    const egendefinertTekst =
+        variant.enabled && variant.name === 'egen-tekst' && variant.payload?.type === 'string' ? variant.payload.value.trim() || undefined : undefined
+
     res.json({
         'inntektsplanleggeren.nedetid': unleash.isEnabled('inntektsplanleggeren.nedetid'),
+        egendefinertTekst,
     })
 })
 

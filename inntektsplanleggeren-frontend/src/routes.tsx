@@ -12,14 +12,14 @@ import { Startside } from '@/components/startside/Startside'
 import { FormStateContext } from '@/context/FormData'
 import { SelectedYearProvider } from '@/context/SelectedYear'
 import { FormContainer, PageLinks } from '@/FormContainer'
-import { useToggle } from '@/hooks/useToggle'
+import { useNedetid } from '@/hooks/useNedetid'
 
 export const BASE_PATH = '/uforetrygd/selvbetjening/inntektsplanleggeren'
 
 export const AppRoutes = () => {
-    const nedetid = useToggle('inntektsplanleggeren.nedetid')
+    const nedetid = useNedetid()
 
-    if (nedetid) return <NedetidPage />
+    if (nedetid.enabled) return <NedetidPage egendefinertTekst={nedetid.egendefinertTekst} />
 
     return (
         <BrowserRouter basename={BASE_PATH}>

@@ -7,7 +7,10 @@ export function useToggle(name: string): boolean {
 
     useEffect(() => {
         fetch(`${BASE_PATH}/toggles`)
-            .then((res) => res.json())
+            .then((res) => {
+              if (!res.ok) throw new Error(`Klarte ikke hente toggles: ${res.status}`)
+              return res.json()
+            })
             .then((toggles: Record<string, boolean>) => setEnabled(!!toggles[name]))
             .catch(() => setEnabled(false))
     }, [name])
