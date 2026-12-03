@@ -4,12 +4,9 @@ import jakarta.servlet.FilterChain
 import jakarta.servlet.http.HttpServletRequest
 import jakarta.servlet.http.HttpServletResponse
 import no.nav.ufore.inntektsplanleggeren.security.TokenService
-import no.nav.ufore.inntektsplanleggeren.util.LOGGED_IN_PID
 import no.nav.ufore.inntektsplanleggeren.util.NAV_CALL_ID_HEADER
-import no.nav.ufore.inntektsplanleggeren.util.Masker
 import no.nav.ufore.inntektsplanleggeren.util.NAV_CALL_ID_MDC
 import no.nav.ufore.inntektsplanleggeren.util.NAV_IDENT
-import no.nav.ufore.inntektsplanleggeren.util.OBO_PID
 import org.slf4j.MDC
 import org.springframework.core.annotation.Order
 import org.springframework.security.core.context.SecurityContextHolder
@@ -33,14 +30,7 @@ class MdcFilter(val tokenService: TokenService) : OncePerRequestFilter() {
                 if (tokenService.isUserLoggedInAsSaksbehandler()) {
                     MDC.put(NAV_IDENT, tokenService.determineLoggedInUserId())
                 }
-                if (tokenService.isUserLoggedInAsPerson()) {
-                    MDC.put(LOGGED_IN_PID, Masker.maskPid(tokenService.determineLoggedInUserId()))
-                }
             }
-            request.cookies?.firstOrNull { cookie -> cookie.name.equals("nav-obo") }?.let { cookie ->
-                MDC.put(OBO_PID, Masker.maskPid(cookie.value))
-            }
-
             filterChain.doFilter(request, response)
         } finally {
             MDC.clear()
