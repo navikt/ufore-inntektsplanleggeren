@@ -4,7 +4,11 @@ import { BodyShort, Heading, VStack } from '@navikt/ds-react'
 import './nedetidpage.css'
 import { InformationSquareIcon } from '@navikt/aksel-icons'
 
-export const NedetidPage = () => {
+type Props = {
+    egendefinertTekst?: string
+}
+
+export const NedetidPage = ({ egendefinertTekst }: Props) => {
     return (
         <main className="nedetid-main">
             <Heading size="xlarge" level="1" className="nedetid-header">
@@ -16,7 +20,8 @@ export const NedetidPage = () => {
                     Inntektsplanleggeren er midlertidig stengt
                 </Heading>
                 <BodyShort align="center">
-                    Inntektsplanleggeren er ikke tilgjengelig til mandag 21. september kl. 9:00 på grunn av vedlikehold. Vi beklager ulempen.
+                    {egendefinertTekst ??
+                        'Inntektsplanleggeren er ikke tilgjengelig for øyeblikket på grunn av vedlikehold. Vi beklager ulempen.'}
                 </BodyShort>
             </VStack>
         </main>
