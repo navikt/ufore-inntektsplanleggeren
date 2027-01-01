@@ -52,7 +52,7 @@
         "concurrently": "^10.1.0",
         "date-fns": "^4.4.0",
         "highcharts": "^13.1.1",
-        "nodemon": "^3.1.14",
+        "nodemon": "^3.1.15",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
         "react-router-dom": "^7.18.8",
